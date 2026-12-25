@@ -36,7 +36,7 @@
 
   <ul class="facts">
     <li>مفيش إعلانات في التطبيق.</li>
-    <li>مفيش أدوات تحليل أو تتبّع (analytics).</li>
+    <li>مفيش أدوات تحليل أو تتبّع (analytics) بنضيفها إحنا. اللي بيتبعت لجوجل من مكتبة قراءة الـ QR مكتوب تحت.</li>
     <li>مش بنبيع بياناتك ولا بنديها لحد.</li>
     <li>الفلوس نفسها مش بتعدّي من التطبيق. هو بيسجّل الدفع بس.</li>
   </ul>
@@ -52,6 +52,11 @@
   <p>اليوزرنيم مش محتاج إيميل ولا رقم موبايل. ومش بنطلب موقعك، ولا جهات الاتصال، ولا الصور.</p>
   <p><b>على موبايلك بس:</b> إعدادات التطبيق، ونسخة من بياناتك علشان يشتغل من غير نت، والتذكير بميعاد الدفع (إشعار من الموبايل نفسه)، والويدجت، وتقارير الـ PDF اللي بتحفظها أو تشاركها بنفسك. وقفل البصمة بيشتغل من نظام أندرويد، والتطبيق ماعندوش أي وصول لبصمتك.</p>
   <p><b>بيانات تقنية:</b> زي أي خدمة على النت، سيرفرات جوجل بتستقبل عنوان الـ IP وبيانات أساسية عن الجهاز والتطبيق وقت الاتصال، علشان الخدمة تشتغل وتتحمي. ومش بنستخدمها علشان نتابعك.</p>
+
+  <h2>الكاميرا ومسح الـ QR</h2>
+  <p>التطبيق بيطلب الكاميرا بس لما تدوس <span class="ui">صوّر QR</span>، علشان يقرا كود الدعوة للجمعية. ولو مادوستش، الكاميرا مش بتشتغل خالص، وتقدر تكتب الكود بإيدك بدلها.</p>
+  <p>الصورة بتتقري على موبايلك. مش بتتحفظ، ومش بتتبعت لينا ولا لأي حد. واللي بيطلع منها هو كود الجمعية بس.</p>
+  <p>قراءة الـ QR بتتم بمكتبة <b>Google ML Kit</b>، وهي شغالة على الموبايل. المكتبة دي ممكن تبعت لجوجل بيانات تشخيص، علشان جوجل تتابع أداء المكتبة وتصلّح أخطاءها: معلومات عن الجهاز (الشركة، والموديل، ونسخة أندرويد)، ومعلومات عن التطبيق (اسمه ونسخته)، ومعرّف خاص بالتثبيت ده، وقياسات الأداء (زي السرعة)، وإعدادات المسح (زي مقاس الصورة)، ونوع العملية، وأكواد الأخطاء. البيانات دي بتتبعت مشفّرة (HTTPS)، وجوجل مش بتديها لأي طرف تالت. التفاصيل في <a href="https://developers.google.com/ml-kit/android-data-disclosure" lang="en">صفحة جوجل عن بيانات ML Kit</a>.</p>
 
   <h2>بتتحفظ فين</h2>
   <p>في خدمات Google Firebase: الحساب في <b>Firebase Authentication</b>، وبيانات الجمعيات في <b>Cloud Firestore</b>، وقاعدة البيانات في منطقة <span class="ltr">europe-west1</span> (بلجيكا). البيانات بتتنقل مشفّرة (HTTPS)، وجوجل بتشفّرها وهي متخزّنة كمان.</p>
@@ -70,7 +75,7 @@
   <p>قواعد أمان على السيرفر بتتأكد من كل عملية قبل ما تتسجّل. وممكن نستخدم Firebase App Check مع Google Play Integrity، وده بيخلّي جوجل تتأكد إن الطلبات جاية من التطبيق الأصلي من Google Play، علشان نمنع إساءة استخدام السيرفر. App Check مش بيدّينا أي بيانات شخصية عنك.</p>
 
   <h2>خدمات جوجل</h2>
-  <p>التطبيق بيستخدم Firebase (الحساب وقاعدة البيانات)، وتسجيل الدخول بجوجل (اختياري)، وGoogle Play علشان يقولك لو فيه تحديث جديد. والخدمات دي بتتبع <a href="https://policies.google.com/privacy" lang="en">سياسة خصوصية جوجل</a>.</p>
+  <p>التطبيق بيستخدم Firebase (الحساب وقاعدة البيانات)، وتسجيل الدخول بجوجل (اختياري)، وGoogle ML Kit (قراءة الـ QR)، وGoogle Play علشان يقولك لو فيه تحديث جديد. والخدمات دي بتتبع <a href="https://policies.google.com/privacy" lang="en">سياسة خصوصية جوجل</a>.</p>
 
   <h2>بنحتفظ بيها لحد إمتى</h2>
   <p>طول ما حسابك موجود. الجمعية بتتمسح لما المنظّم يمسحها للكل. ولما تمسح حسابك، بياناتك بتتمسح زي ما مكتوب في <a href="delete.html">صفحة مسح الحساب</a>.</p>
@@ -100,7 +105,7 @@
 
   <ul class="facts">
     <li>No ads in the app.</li>
-    <li>No analytics or tracking tools.</li>
+    <li>We add no analytics or tracking tools. What the QR reading library sends to Google is described below.</li>
     <li>We don't sell or share your data.</li>
     <li>No money moves through the app. It only records payments.</li>
   </ul>
@@ -116,6 +121,11 @@
   <p>A username account needs no email address or phone number. We don't ask for your location, contacts or photos.</p>
   <p><b>Only on your phone:</b> app settings, a copy of your data so the app works offline, payment reminders (notifications made by the phone itself), the home-screen widget, and PDF reports you save or share yourself. The fingerprint lock is handled by Android; the app never gets your fingerprint.</p>
   <p><b>Technical data:</b> like any online service, Google's servers receive your IP address and basic device and app details when the app connects, to run and protect the service. We don't use them to track you.</p>
+
+  <h2>Camera and QR scanning</h2>
+  <p>The app asks for the camera only when you tap <span class="ui">Scan QR</span>, to read a gameya invite code. If you don't tap it, the camera is never used, and you can type the code instead.</p>
+  <p>The picture is read on your phone. It is not saved, and it is not sent to us or to anyone else. Only the gameya code is taken from it.</p>
+  <p>The QR code is read by <b>Google ML Kit</b>, which runs on the phone. This library may send diagnostic data to Google so Google can monitor the library's performance and fix its errors: device details (manufacturer, model and Android version), app details (package name and version), an identifier for this installation, performance metrics (such as speed), scan settings (such as image size), the type of event, and error codes. This data is sent encrypted (HTTPS), and Google does not pass it to third parties. Details are on <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google's ML Kit data disclosure page</a>.</p>
 
   <h2>Where it is stored</h2>
   <p>In Google Firebase: accounts in <b>Firebase Authentication</b>, gameya data in <b>Cloud Firestore</b>, with the database in the <span class="ltr">europe-west1</span> region (Belgium). Data is encrypted in transit (HTTPS) and encrypted at rest by Google.</p>
@@ -134,7 +144,7 @@
   <p>Server-side security rules check every change before it is saved. We may also use Firebase App Check with Google Play Integrity, which lets Google confirm that requests come from the genuine app installed from Google Play, to stop abuse of the server. App Check does not give us any personal data about you.</p>
 
   <h2>Google services</h2>
-  <p>The app uses Firebase (accounts and database), Google Sign-In (optional), and Google Play to tell you when an update is available. These services follow <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+  <p>The app uses Firebase (accounts and database), Google Sign-In (optional), Google ML Kit (QR reading), and Google Play to tell you when an update is available. These services follow <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
 
   <h2>How long we keep it</h2>
   <p>For as long as your account exists. A gameya is removed when its organiser deletes it for everyone. When you delete your account, your data is removed as described on the <a href="delete.html#en">account deletion page</a>.</p>
