@@ -15,6 +15,7 @@
       s2bad: ['دوس ', 'معايا كود', '، واكتب الكود اللي المنظّم هيبعتهولك.'],
       s3: 'اختار اسمك، واستنى موافقة المنظّم.',
       priv: 'الصفحة دي فيها الكود بس. مش بتعرف أي حاجة تانية عن الجمعية، ومش بتسجّل حاجة.',
+      ios: 'جمعيتي على أندرويد بس دلوقتي. تقدر تنسخ الكود وتبعته لحد عنده أندرويد.',
       pp: 'سياسة الخصوصية', other: 'English', title: 'انضم لجمعية · جمعيتي'
     },
     en: {
@@ -26,13 +27,32 @@
       s2bad: ['Tap ', 'I have a code', ', then type the code the organiser sends you.'],
       s3: 'Pick your name and wait for the organiser to approve.',
       priv: 'This page only has the code. It knows nothing else about the gameya and records nothing.',
+      ios: 'Lu Gameya is on Android only for now. You can copy the code and send it to someone with an Android phone.',
       pp: 'Privacy policy', other: 'العربية', title: 'Join a gameya · Lu Gameya'
     }
   };
 
+  // Same rules as the app (lib/cloud/join_link.dart, _strict): exactly one c=, upper-cased,
+  // only space, no-break space and tab dropped, Arabic-Indic digits turned into Latin ones.
+  // Anything else (a dash, a second c=, a banned letter) means no code.
+  function strict(s) {
+    var up = s.toUpperCase(), out = '';
+    for (var i = 0; i < up.length; i++) {
+      var c = up.charCodeAt(i);
+      if (c === 0x20 || c === 0xA0 || c === 0x09) continue;
+      if (c >= 0x0660 && c <= 0x0669) c = 0x30 + c - 0x0660; // ٠-٩
+      else if (c >= 0x06F0 && c <= 0x06F9) c = 0x30 + c - 0x06F0; // ۰-۹
+      out += String.fromCharCode(c);
+    }
+    return /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$/.test(out) ? out : '';
+  }
+
   var q = new URLSearchParams(location.search);
-  var raw = (q.get('c') || '').toUpperCase().replace(/[\s-]/g, '');
-  var code = /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$/.test(raw) ? raw : '';
+  var cs = q.getAll('c');
+  var code = cs.length === 1 ? strict(cs[0]) : '';
+  // The app is on Android only. iPadOS reports itself as a Mac with touch.
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var lang = q.get('l');
   if (lang !== 'ar' && lang !== 'en') lang = (navigator.language || '').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
   var t = S[lang];
@@ -66,6 +86,13 @@
   lk.hreflang = other;
   $('pp').href = lang === 'en' ? 'index.html#en' : 'index.html';
 
+  if (ios) {
+    $('ios').hidden = false;
+    $('get').hidden = true;
+    $('open').hidden = true;
+    $('or').hidden = true;
+  }
+
   if (!code) { setSteps(t.s2bad); return; }
 
   $('bad').hidden = true;
@@ -82,7 +109,7 @@
   });
 
   // Android: the intent URL opens the app if it is installed, Play if not. Elsewhere: the custom scheme.
-  $('open').href = /android/i.test(navigator.userAgent)
+  $('open').href = /android/i.test(ua)
     ? 'intent://join/' + code + '#Intent;scheme=lugameya;package=' + PKG + ';S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end'
     : 'lugameya://join/' + code;
 
