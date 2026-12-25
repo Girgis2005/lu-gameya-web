@@ -11,6 +11,7 @@
       lbl: 'كود الجمعية', copy: 'انسخ الكود', copied: 'اتنسخ', open: 'افتح في جمعيتي', or: 'مش عندك التطبيق؟',
       get: 'نزّل التطبيق', badT: 'اللينك ده ناقص', badB: 'مالقيناش كود جمعية فيه. اطلب من المنظّم يبعتلك الـ QR أو الكود تاني.',
       howT: 'لو أول مرة', s1: 'نزّل جمعيتي من Google Play، واعمل حساب.',
+      s1ios: 'على موبايل أندرويد: نزّل جمعيتي من Google Play، واعمل حساب.',
       s2: ['دوس ', 'معايا كود', '، واكتب الكود اللي فوق أو الصقه.'],
       s2bad: ['دوس ', 'معايا كود', '، واكتب الكود اللي المنظّم هيبعتهولك.'],
       s3: 'اختار اسمك، واستنى موافقة المنظّم.',
@@ -23,6 +24,7 @@
       lbl: 'Gameya code', copy: 'Copy code', copied: 'Copied', open: 'Open in Lu Gameya', or: 'Don’t have the app?',
       get: 'Get the app', badT: 'This link is incomplete', badB: 'There’s no gameya code in it. Ask the organiser to send you the QR or the code again.',
       howT: 'First time?', s1: 'Get Lu Gameya on Google Play and make an account.',
+      s1ios: 'On an Android phone, get Lu Gameya on Google Play and make an account.',
       s2: ['Tap ', 'I have a code', ', then type or paste the code above.'],
       s2bad: ['Tap ', 'I have a code', ', then type the code the organiser sends you.'],
       s3: 'Pick your name and wait for the organiser to approve.',
@@ -101,6 +103,7 @@
     $('get').hidden = true;
     $('open').hidden = true;
     $('or').hidden = true;
+    $('s1').textContent = t.s1ios;
   }
 
   if (!code) { setSteps(t.s2bad); return; }
