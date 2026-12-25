@@ -15,7 +15,7 @@
       s2: ['دوس ', 'معايا كود', ' واكتب الكود اللي فوق أو الصقه.'],
       s2bad: ['دوس ', 'معايا كود', ' واكتب الكود اللي المنظّم هيبعتهولك.'],
       s3: 'اختار اسمك، واستنى موافقة المنظّم.',
-      priv: 'الصفحة دي فيها الكود بس. مش بتعرف أي حاجة تانية عن الجمعية، ومش بتسجّل حاجة.',
+      priv: 'الصفحة دي فيها الكود بس. مش بتعرف أي حاجة تانية عن الجمعية، ومفيهاش أي تتبّع.',
       ios: 'جمعيتي على أندرويد بس دلوقتي. تقدر تنسخ الكود وتبعته لحد عنده أندرويد.',
       pp: 'سياسة الخصوصية', other: 'English', title: 'انضم لجمعية · جمعيتي'
     },
@@ -28,7 +28,7 @@
       s2: ['Tap ', 'I have a code', ' and type or paste the code above.'],
       s2bad: ['Tap ', 'I have a code', ' and type the code the organiser sends you.'],
       s3: 'Pick your name and wait for the organiser to approve.',
-      priv: 'This page only has the code. It knows nothing else about the gameya and records nothing.',
+      priv: 'This page only has the code. It knows nothing else about the gameya and has no tracking.',
       ios: 'Lu Gameya is on Android only for now. You can copy the code and send it to someone with an Android phone.',
       pp: 'Privacy policy', other: 'العربية', title: 'Join a gameya · Lu Gameya'
     }
