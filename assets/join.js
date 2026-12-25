@@ -35,8 +35,18 @@
   // Same rules as the app (lib/cloud/join_link.dart, _strict): exactly one c=, upper-cased,
   // only space, no-break space and tab dropped, Arabic-Indic digits turned into Latin ones.
   // Anything else (a dash, a second c=, a banned letter) means no code.
+  // Upper-casing is one character to one character, like Dart: ß or ﬀ stay as they are
+  // (JS alone would turn them into SS and FF), so they make it not a code.
+  function upper(s) {
+    var out = '';
+    for (var ch of s) {
+      var u = ch.toUpperCase();
+      out += Array.from(u).length === 1 ? u : ch;
+    }
+    return out;
+  }
   function strict(s) {
-    var up = s.toUpperCase(), out = '';
+    var up = upper(s), out = '';
     for (var i = 0; i < up.length; i++) {
       var c = up.charCodeAt(i);
       if (c === 0x20 || c === 0xA0 || c === 0x09) continue;
